@@ -1,0 +1,203 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>pm.maneit.net — Projects</title>
+      <meta name="description" content="Master library and manual control layer for everything that should actually be produced." />
+      <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%20%20%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%0A%20%20%20%20%3C/svg%3E" />
+      <link rel="stylesheet" href="page.css" />
+    </head>
+    <body>
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="brand">
+            <div class="brand-mark">PM</div>
+            <div class="header-copy">
+              <div class="eyebrow">pm.maneit.net</div>
+              <h1>Projects</h1>
+              <p>Master library and manual control layer for everything that should actually be produced.</p>
+            </div>
+          </div>
+
+          <nav class="global-nav" aria-label="Primary">
+            <a class="nav-link" href="/">Home</a>
+<a class="nav-link nav-link--active" href="/projects/">Projects</a>
+<a class="nav-link" href="/pipelines/">Pipelines</a>
+<a class="nav-link" href="/agent-factory/">Agent Factory</a>
+<a class="nav-link" href="/appcreator/">AppCreator</a>
+<a class="nav-link" href="/portalcreator/">PortalCreator</a>
+<a class="nav-link" href="/lorecore/">LoreCore</a>
+<a class="nav-link" href="/state/">State</a>
+<a class="nav-link" href="/settings/">Settings</a>
+          </nav>
+
+          <div class="header-actions">
+            <span class="chip">Production database</span>
+<span class="chip">Manual control</span>
+<span class="chip">Source of truth</span>
+          </div>
+        </header>
+
+
+<section class="scope-strip">
+  <article class="scope-card">
+    <div class="eyebrow">Purpose</div>
+    <h2>Production database, not export dump</h2>
+    <p class="muted">Projects is the manual control layer and source of truth for anything that should actually be produced downstream.</p>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Owns</div>
+    <ul>
+      <li>project records</li><li>tags</li><li>production type</li><li>status</li><li>linked chat/pipeline/portal</li><li>notes and revisions</li>
+    </ul>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Does not own</div>
+    <ul>
+      <li>deep pipeline design</li><li>deep agent architecture</li><li>generic chat memory without project intent</li>
+    </ul>
+  </article>
+</section>
+
+
+
+<section class="page-grid page-grid--projects">
+  <aside class="panel panel-left">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Left rail</div>
+        <h2>Filters and project scope</h2>
+      </div>
+      <span class="status-chip status-chip--good">Source of truth</span>
+    </div>
+
+    <div class="stack">
+      <article class="card">
+        <div class="eyebrow">Critical rule</div>
+        <p class="muted">Projects must feel like a real production database—not a pile of exported chat outcomes.</p>
+      </article>
+
+      <label class="inline-field">
+        <span class="soft">Search</span>
+        <input class="search" id="projectSearch" placeholder="Search titles, IDs, tags..." />
+      </label>
+
+      <label class="inline-field">
+        <span class="soft">Status</span>
+        <select class="select" id="statusFilter">
+          <option value="">All</option>
+          <option>Draft</option>
+          <option>Queued</option>
+          <option>Review</option>
+          <option>Active</option>
+        </select>
+      </label>
+
+      <label class="inline-field">
+        <span class="soft">Type</span>
+        <select class="select" id="typeFilter">
+          <option value="">All</option>
+          <option>Portal</option>
+          <option>App</option>
+          <option>Lore</option>
+          <option>System</option>
+        </select>
+      </label>
+
+      <label class="inline-field">
+        <span class="soft">Target portal</span>
+        <select class="select" id="portalFilter">
+          <option value="">All</option>
+          <option>PortalCreator</option>
+          <option>AppCreator</option>
+          <option>LoreCore</option>
+          <option>State</option>
+        </select>
+      </label>
+
+      <label class="inline-field">
+        <span class="soft">Tags</span>
+        <div id="tagFilters" class="tag-row"></div>
+      </label>
+
+      <label class="list-item" id="pinnedOnlyWrap">
+        <input type="checkbox" id="pinnedOnly" />
+        <div>
+          <strong>Pinned only</strong>
+          <p class="muted">Focus on active operator priorities.</p>
+        </div>
+      </label>
+    </div>
+  </aside>
+
+  <main class="panel panel-center">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Center surface</div>
+        <h2>Project library</h2>
+        <p>Every row is a production object with explicit links to chat origin, pipeline intent, and portal destination.</p>
+      </div>
+      <div class="button-row">
+        <button class="button" id="seedProjectsBtn" type="button">Reset seed data</button>
+        <button class="button button--primary" id="newProjectBtn" type="button">Create manual record</button>
+      </div>
+    </div>
+
+    <section class="kpi-grid">
+      <article class="metric-card">
+        <span class="soft">Total projects</span>
+        <strong id="kpiTotal">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Active + review</span>
+        <strong id="kpiActive">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Pinned</span>
+        <strong id="kpiPinned">0</strong>
+      </article>
+    </section>
+
+    <section class="table-wrap" style="margin-top: var(--space-lg);">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Portal</th>
+            <th>Next action</th>
+            <th>Origin chat</th>
+          </tr>
+        </thead>
+        <tbody id="projectRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <aside class="panel panel-right">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Right rail</div>
+        <h2>Project inspector</h2>
+      </div>
+      <span class="status-chip status-chip--warn" id="inspectorStatus">No selection</span>
+    </div>
+
+    <div id="projectInspector" class="stack">
+      <article class="card">
+        <p class="muted">Select a project to view its fields, notes, revisions, and cross-system references.</p>
+      </article>
+    </div>
+  </aside>
+</section>
+
+
+        <p class="footer-note">Built as a backend-driven local-first operating system bundle. Copy to Linux, run the setup scripts, and serve the whole stack from one process.</p>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+          <script src="page.js"></script>
+    </body>
+    </html>

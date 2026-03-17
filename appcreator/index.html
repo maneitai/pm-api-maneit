@@ -1,0 +1,253 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>pm.maneit.net — AppCreator</title>
+      <meta name="description" content="Focused execution workspace for app-oriented projects using simplified pipeline controls and selected agent groups." />
+      <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%20%20%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%0A%20%20%20%20%3C/svg%3E" />
+      <link rel="stylesheet" href="page.css" />
+    </head>
+    <body>
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="brand">
+            <div class="brand-mark">PM</div>
+            <div class="header-copy">
+              <div class="eyebrow">pm.maneit.net</div>
+              <h1>AppCreator</h1>
+              <p>Focused execution workspace for app-oriented projects using simplified pipeline controls and selected agent groups.</p>
+            </div>
+          </div>
+
+          <nav class="global-nav" aria-label="Primary">
+            <a class="nav-link" href="/">Home</a>
+<a class="nav-link" href="/projects/">Projects</a>
+<a class="nav-link" href="/pipelines/">Pipelines</a>
+<a class="nav-link" href="/agent-factory/">Agent Factory</a>
+<a class="nav-link nav-link--active" href="/appcreator/">AppCreator</a>
+<a class="nav-link" href="/portalcreator/">PortalCreator</a>
+<a class="nav-link" href="/lorecore/">LoreCore</a>
+<a class="nav-link" href="/state/">State</a>
+<a class="nav-link" href="/settings/">Settings</a>
+          </nav>
+
+          <div class="header-actions">
+            <span class="chip">Production portal</span>
+<span class="chip">Focused execution</span>
+<span class="chip">App workspace</span>
+          </div>
+        </header>
+
+
+<section class="scope-strip">
+  <article class="scope-card">
+    <div class="eyebrow">Purpose</div>
+    <h2>Domain execution view for app production</h2>
+    <p class="muted">AppCreator takes projects from Projects, uses selected pipeline snapshots and agent groups, and provides a focused app production workspace.</p>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Owns</div>
+    <ul>
+      <li>domain execution state</li><li>simplified pipeline controls</li><li>focused production tools</li><li>portal-specific outputs</li>
+    </ul>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Does not own</div>
+    <ul>
+      <li>canonical project records</li><li>full pipeline design</li><li>full agent architecture</li>
+    </ul>
+  </article>
+</section>
+
+
+
+<section class="page-grid page-grid--portal">
+  <aside class="panel panel-left">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Left rail</div>
+        <h2>Project reference</h2>
+      </div>
+      <span class="status-chip status-chip--good">AppCreator</span>
+    </div>
+
+    <div class="stack">
+      <label class="inline-field">
+        <span class="soft">Linked project</span>
+        <select class="select" id="projectSelect"></select>
+      </label>
+
+      <article class="card" id="projectReferenceCard">
+        <div class="eyebrow">Project record</div>
+        <p class="muted" style="margin-top:0.7rem;">Loading project reference…</p>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Simplified pipeline controls</div>
+        <div id="stageControls" class="tag-row" style="margin-top:0.7rem;"></div>
+      </article>
+    </div>
+  </aside>
+
+  <main class="panel panel-center">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Center surface</div>
+        <h2>Focused execution workspace</h2>
+        <p>Use project records and pipeline snapshots to drive app production without exposing the full pipeline or agent architecture.</p>
+      </div>
+      <div class="button-row">
+        <button class="button" id="saveWorkspaceBtn" type="button">Save workspace notes</button>
+        <button class="button button--primary" id="runStageBtn" type="button">Run selected stage</button>
+      </div>
+    </div>
+
+    <section class="two-col">
+
+    <article class="card">
+      <div class="eyebrow">Brief</div>
+      <h3>App brief</h3>
+      <p class="muted" style="margin-top:0.7rem;">Keep the domain workspace focused on execution details rather than generic chat history.</p>
+      <textarea class="textarea workspace-note" data-block="App brief" style="margin-top:0.8rem;">Build a clean app execution shell with module planning, revision handling, and simplified pipeline controls.</textarea>
+    </article>
+
+
+    <article class="card">
+      <div class="eyebrow">Modules</div>
+      <h3>Component plan</h3>
+      <p class="muted" style="margin-top:0.7rem;">Translate project scope into modules, dependencies, and execution notes.</p>
+      <textarea class="textarea workspace-note" data-block="Component plan" style="margin-top:0.8rem;">Modules: shell, inspector, output workspace, revision board. Dependencies: pipeline snapshot, selected agent group, project record.</textarea>
+    </article>
+
+
+    <article class="card">
+      <div class="eyebrow">Review</div>
+      <h3>Revision notes</h3>
+      <p class="muted" style="margin-top:0.7rem;">Track what changes in the domain output without mutating canonical project ownership.</p>
+      <textarea class="textarea workspace-note" data-block="Revision notes" style="margin-top:0.8rem;">Reduce control clutter. Keep project record immutable here except for execution notes.</textarea>
+    </article>
+
+
+    <article class="card">
+      <div class="eyebrow">Delivery</div>
+      <h3>Launch checklist</h3>
+      <p class="muted" style="margin-top:0.7rem;">Portal-specific completion criteria live here.</p>
+      <textarea class="textarea workspace-note" data-block="Launch checklist" style="margin-top:0.8rem;">QA pass, build notes, dependency review, output packaging.</textarea>
+    </article>
+
+    </section>
+
+    <section class="panel" style="margin-top: var(--space-lg); padding: var(--space-lg);">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">Production runner</div>
+          <h3>Quality-first execution</h3>
+        </div>
+        <div class="button-row">
+          <button class="button button--primary" id="runProductionBtn" type="button">Run production pass</button>
+          <button class="button button--ghost" id="refreshProductionBtn" type="button">Refresh jobs</button>
+        </div>
+      </div>
+      <div class="field-grid">
+        <label class="inline-field">
+          <span class="soft">Objective</span>
+          <textarea class="textarea" id="productionObjective" style="min-height: 120px;">Run a quality-first multi-perspective production pass for this workspace. Use several viewpoints in each stage and save concrete artifacts.</textarea>
+        </label>
+        <label class="inline-field">
+          <span class="soft">Manual panel (optional)</span>
+          <input class="input" id="productionModelsInput" placeholder="qwen25_planner_7b, deepseek_verifier, gemma-3-12b-it" />
+        </label>
+      </div>
+      <p class="muted" style="margin-top:0.8rem;">Production runs are allowed to be slow. The goal here is artifact quality, not instant response.</p>
+    </section>
+
+    <section class="panel" style="margin-top: var(--space-lg); padding: var(--space-lg);">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">Focused tools</div>
+          <h3>Portal tools</h3>
+        </div>
+        <span class="chip">PL-APP-05</span>
+      </div>
+      <div class="tag-row">
+        <span class="portal-step">Spec writer</span><span class="portal-step">Component map</span><span class="portal-step">Schema board</span><span class="portal-step">UI diff</span>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel panel-right">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Right rail</div>
+        <h2>Agent group and outputs</h2>
+      </div>
+      <span class="status-chip status-chip--warn" id="executionStatus">Idle</span>
+    </div>
+
+    <div class="stack">
+      <article class="card">
+        <div class="eyebrow">Selected agent group</div>
+        <div class="tag-row" id="agentGroup" style="margin-top:0.7rem;"></div>
+        <p class="muted" style="margin-top:0.8rem;">AppCreator should stay centered on app execution, not full workflow design.</p>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Execution progress</div>
+        <div class="progress" style="margin-top:0.8rem;"><span id="executionProgress" style="width: 26%;"></span></div>
+        <div id="stageStatusCopy" class="muted" style="margin-top:0.8rem;">Awaiting selected stage run.</div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Production jobs</div>
+        <div id="productionJobList" class="stack stack--sm" style="margin-top:0.8rem;"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Artifacts</div>
+        <div id="artifactList" class="stack stack--sm" style="margin-top:0.8rem;"></div>
+      </article>
+
+      <section class="stack stack--sm">
+        <div class="eyebrow">Portal outputs</div>
+        <div id="outputGrid" class="stack stack--sm">
+
+    <article class="output-card">
+      <div class="meta"><span>output</span><span>ready</span></div>
+      <strong>Admin shell brief</strong>
+      <p class="muted">Execution-ready brief mapped from project scope.</p>
+    </article>
+
+
+    <article class="output-card">
+      <div class="meta"><span>structure</span><span>review</span></div>
+      <strong>Component dependency map</strong>
+      <p class="muted">Focused module plan for build work.</p>
+    </article>
+
+
+    <article class="output-card">
+      <div class="meta"><span>handoff</span><span>queued</span></div>
+      <strong>Revision packet</strong>
+      <p class="muted">Change notes for next production pass.</p>
+    </article>
+
+        </div>
+      </section>
+
+      <article class="card">
+        <div class="eyebrow">Activity log</div>
+        <div id="activityLog" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+    </div>
+  </aside>
+</section>
+
+
+        <p class="footer-note">Built as a backend-driven local-first operating system bundle. Copy to Linux, run the setup scripts, and serve the whole stack from one process.</p>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+          <script src="page.js"></script>
+    </body>
+    </html>

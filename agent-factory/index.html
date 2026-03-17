@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pm.maneit.net — Agent Factory</title>
+  <meta name="description" content="Read-only planning surface for agent groups, model families, and production member planning." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand"><div class="brand-mark">PM</div><div class="header-copy"><div class="eyebrow">pm.maneit.net</div><h1>Agent Factory</h1><p>Route restored. This page now reads live model/runtime state instead of 404ing.</p></div></div>
+      <nav class="global-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/projects/">Projects</a>
+        <a class="nav-link" href="/pipelines/">Pipelines</a>
+        <a class="nav-link nav-link--active" href="/agent-factory/">Agent Factory</a>
+        <a class="nav-link" href="/appcreator/">AppCreator</a>
+        <a class="nav-link" href="/portalcreator/">PortalCreator</a>
+        <a class="nav-link" href="/lorecore/">LoreCore</a>
+        <a class="nav-link" href="/state/">State</a>
+        <a class="nav-link" href="/settings/">Settings</a>
+      </nav>
+      <div class="header-actions"><span class="chip">Route restored</span><span class="chip">Read-only</span><span class="chip">Family view</span></div>
+    </header>
+    <section class="page-grid page-grid--state">
+      <aside class="panel panel-left"><div class="panel-header"><div><div class="eyebrow">Families</div><h2>Model roster</h2></div></div><div id="familyList" class="stack"></div></aside>
+      <main class="panel panel-center"><div class="panel-header"><div><div class="eyebrow">Production</div><h2>Current planning signals</h2></div><div class="button-row"><button class="button" id="refreshBtn" type="button">Refresh</button></div></div><div class="stack"><article class="card"><div class="eyebrow">Pipelines</div><div id="pipelineList" class="timeline" style="margin-top:0.7rem;"></div></article><article class="card"><div class="eyebrow">Panel plan</div><div id="panelPlanList" class="timeline" style="margin-top:0.7rem;"></div></article></div></main>
+      <aside class="panel panel-right"><div class="panel-header"><div><div class="eyebrow">Runtime</div><h2>Live pool</h2></div></div><article class="card"><div class="eyebrow">Overview</div><div id="runtimeSummary" class="timeline" style="margin-top:0.7rem;"></div></article></aside>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>pm.maneit.net — State</title>
+      <meta name="description" content="Contained support surface for diagnostics, live state, environment mode, and model availability." />
+      <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%20%20%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%0A%20%20%20%20%3C/svg%3E" />
+      <link rel="stylesheet" href="page.css" />
+    </head>
+    <body>
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="brand">
+            <div class="brand-mark">PM</div>
+            <div class="header-copy">
+              <div class="eyebrow">pm.maneit.net</div>
+              <h1>State</h1>
+              <p>Contained support surface for diagnostics, live state, environment mode, and model availability.</p>
+            </div>
+          </div>
+
+          <nav class="global-nav" aria-label="Primary">
+            <a class="nav-link" href="/">Home</a>
+<a class="nav-link" href="/projects/">Projects</a>
+<a class="nav-link" href="/pipelines/">Pipelines</a>
+<a class="nav-link" href="/agent-factory/">Agent Factory</a>
+<a class="nav-link" href="/appcreator/">AppCreator</a>
+<a class="nav-link" href="/portalcreator/">PortalCreator</a>
+<a class="nav-link" href="/lorecore/">LoreCore</a>
+<a class="nav-link nav-link--active" href="/state/">State</a>
+<a class="nav-link" href="/settings/">Settings</a>
+          </nav>
+
+          <div class="header-actions">
+            <span class="chip">Support surface</span>
+<span class="chip">Diagnostics</span>
+<span class="chip">Low-noise state</span>
+          </div>
+        </header>
+
+
+<section class="scope-strip">
+  <article class="scope-card">
+    <div class="eyebrow">Purpose</div>
+    <h2>Support surfaces only</h2>
+    <p class="muted">Diagnostics, model availability, environment mode, and low-level state belong here so the primary workflow surfaces stay calm and focused.</p>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Owns</div>
+    <ul>
+      <li>system diagnostics</li><li>live state</li><li>environment mode</li><li>model availability</li><li>support signals</li>
+    </ul>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Does not own</div>
+    <ul>
+      <li>primary workflow surfaces</li><li>project production control</li><li>deep content editing</li>
+    </ul>
+  </article>
+</section>
+
+
+
+<section class="page-grid page-grid--state">
+  <aside class="panel panel-left">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Left rail</div>
+        <h2>Environment and model health</h2>
+      </div>
+      <span class="status-chip status-chip--warn">Support surface</span>
+    </div>
+
+    <div class="stack">
+      <article class="metric-card">
+        <span class="soft">Environment mode</span>
+        <strong id="environmentMode">staging</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Available models</span>
+        <strong id="modelCount">0</strong>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Model availability</div>
+        <div id="modelHealthList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+    </div>
+  </aside>
+
+  <main class="panel panel-center">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Center surface</div>
+        <h2>Live state summary</h2>
+        <p>Show the useful signal. Keep low-level complexity out of Home, Projects, Pipelines, and portal execution surfaces.</p>
+      </div>
+      <div class="button-row">
+        <button class="button" id="refreshMetricsBtn" type="button">Refresh metrics</button>
+        <button class="button" id="syncModelPoolBtn" type="button">Sync model pool</button>
+        <button class="button button--primary" id="reduceNoiseBtn" type="button">Reduce noise</button>
+      </div>
+    </div>
+
+    <section class="kpi-grid">
+      <article class="metric-card">
+        <span class="soft">Active sessions</span>
+        <strong id="kpiSessions">6</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Running pipelines</span>
+        <strong id="kpiPipelines">3</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Warnings surfaced</span>
+        <strong id="kpiWarnings">4</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Production jobs</span>
+        <strong id="kpiJobs">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="soft">Artifacts</span>
+        <strong id="kpiArtifacts">0</strong>
+      </article>
+    </section>
+
+    <section class="two-col" style="margin-top: var(--space-lg);">
+      <article class="card">
+        <div class="eyebrow">Live sessions</div>
+        <div id="sessionSummary" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Routing overview</div>
+        <div id="routingSummary" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+    </section>
+
+    <article class="panel" style="margin-top: var(--space-lg); padding: var(--space-lg);">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">Model pool control</div>
+          <h3>Runtime registry</h3>
+          <p>Observe-mode safe controls, active leases, and service-backed model health.</p>
+        </div>
+        <span class="chip" id="stateControlMode">observe</span>
+      </div>
+      <div class="stack">
+        <div id="modelPoolTable" class="stack stack--sm"></div>
+        <article class="card">
+          <div class="eyebrow">Active leases</div>
+          <div id="activeLeaseList" class="timeline" style="margin-top:0.7rem;"></div>
+        </article>
+        <article class="card">
+          <div class="panel-header" style="margin-bottom:0.8rem;">
+            <div>
+              <div class="eyebrow">Runtime profiles</div>
+              <h3>Disk models and service prep</h3>
+            </div>
+            <div class="button-row button-row--compact">
+              <button class="button" id="draftProfilesBtn" type="button">Draft profiles</button>
+              <button class="button button--primary" id="materializeProfilesBtn" type="button">Materialize profiled</button>
+            </div>
+          </div>
+          <div id="runtimeProfileList" class="stack stack--sm"></div>
+        </article>
+        <article class="card">
+          <div class="eyebrow">Service plan</div>
+          <p class="muted">Generated shell scaffold for disk models that have runtime profiles.</p>
+          <pre id="servicePlanScript" class="code-block" style="margin-top:0.8rem;"></pre>
+        </article>
+      </div>
+    </article>
+
+    <article class="panel" style="margin-top: var(--space-lg); padding: var(--space-lg);">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">Signal log</div>
+          <h3>Operational events</h3>
+        </div>
+        <span class="chip">high-signal only</span>
+      </div>
+      <div id="signalLog" class="timeline"></div>
+    </article>
+  </main>
+
+  <aside class="panel panel-right">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Right rail</div>
+        <h2>Diagnostics</h2>
+      </div>
+      <span class="status-chip status-chip--good">Contained</span>
+    </div>
+
+    <div class="stack">
+      <article class="card">
+        <div class="eyebrow">Noise rule</div>
+        <p class="muted">State and Settings should support the system, not visually dominate it.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Recent alerts</div>
+        <div id="alertList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Runtime events</div>
+        <div id="runtimeEventList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Production panel plan</div>
+        <div id="productionPanelPlan" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Jobs</div>
+        <div id="productionJobsList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Artifacts</div>
+        <div id="artifactStateList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Action receipts</div>
+        <div id="actionReceiptList" class="timeline" style="margin-top:0.7rem;"></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Resource profile</div>
+        <div class="field-grid" style="margin-top:0.8rem;">
+          <div class="key-value"><strong>latency budget</strong><span>stable</span></div>
+          <div class="key-value"><strong>storage mode</strong><span>local-first</span></div>
+          <div class="key-value"><strong>queue health</strong><span>nominal</span></div>
+          <div class="key-value"><strong>portal sync</strong><span>deferred</span></div>
+        </div>
+      </article>
+    </div>
+  </aside>
+</section>
+
+
+        <p class="footer-note">Built as a backend-driven local-first operating system bundle. Copy to Linux, run the setup scripts, and serve the whole stack from one process.</p>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+          <script src="page.js"></script>
+    </body>
+    </html>

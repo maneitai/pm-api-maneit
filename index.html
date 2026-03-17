@@ -1,0 +1,294 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>pm.maneit.net — Home</title>
+      <meta name="description" content="Operator hub for multi-model reasoning, structured discussion, export, and execution handoff." />
+      <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%20%20%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%23111827%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2044V20h10l8%2014%208-14h10v24h-8V32l-7%2012h-6l-7-12v12z%27%20fill%3D%27%23d1d5db%27/%3E%0A%20%20%20%20%3C/svg%3E" />
+      <link rel="stylesheet" href="/home/page.css" />
+    </head>
+    <body>
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="brand">
+            <div class="brand-mark">PM</div>
+            <div class="header-copy">
+              <div class="eyebrow">pm.maneit.net</div>
+              <h1>Home</h1>
+              <p>Operator hub for multi-model reasoning, structured discussion, export, and execution handoff.</p>
+            </div>
+          </div>
+
+          <nav class="global-nav" aria-label="Primary">
+            <a class="nav-link nav-link--active" href="/">Home</a>
+<a class="nav-link" href="/projects/">Projects</a>
+<a class="nav-link" href="/pipelines/">Pipelines</a>
+<a class="nav-link" href="/agent-factory/">Agent Factory</a>
+<a class="nav-link" href="/appcreator/">AppCreator</a>
+<a class="nav-link" href="/portalcreator/">PortalCreator</a>
+<a class="nav-link" href="/lorecore/">LoreCore</a>
+<a class="nav-link" href="/state/">State</a>
+<a class="nav-link" href="/settings/">Settings</a>
+          </nav>
+
+          <div class="header-actions">
+            <span class="chip">Operator hub</span>
+<span class="chip">Center-first</span>
+<span class="chip">Multi-model chat</span>
+          </div>
+        </header>
+
+
+<section class="scope-strip">
+  <article class="scope-card">
+    <div class="eyebrow">Purpose</div>
+    <h2>Operator hub for thought and export</h2>
+    <p class="muted">Replaces generic chat with a center-weighted workspace for capture, discussion, structure, export, production, and revision.</p>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Owns</div>
+    <ul>
+      <li>chat sessions</li><li>model mode selection</li><li>project drafting</li><li>export to production libraries</li><li>quick capture</li>
+    </ul>
+  </article>
+  <article class="scope-card">
+    <div class="eyebrow">Does not own</div>
+    <ul>
+      <li>final project library logic</li><li>deep pipeline design</li><li>deep agent architecture</li>
+    </ul>
+  </article>
+</section>
+
+
+
+<section class="page-grid page-grid--home">
+  <aside class="panel panel-left">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Left rail</div>
+        <h2>Threads, context, exports</h2>
+      </div>
+      <span class="status-chip status-chip--good">Center-focused</span>
+    </div>
+
+    <div class="stack">
+      <article class="card">
+        <div class="meta"><span>Quick context</span><span>4 pins</span></div>
+        <h3>Current operating frame</h3>
+        <p class="muted">Projects are source of truth for production. LoreCore owns creative writing. Pipelines define flow. Agent Factory defines workforce. Portals execute focused work.</p>
+      </article>
+
+      <section class="stack stack--sm">
+        <div class="panel-header" style="margin-bottom:0;">
+          <div>
+            <div class="eyebrow">Pinned threads</div>
+            <h3>Operator memory</h3>
+          </div>
+          <div class="button-row button-row--compact">
+            <button class="button button--ghost" id="newThreadBtn" type="button">New</button>
+            <button class="button" id="branchThreadBtn" type="button">Branch</button>
+          </div>
+        </div>
+        <section class="stack stack--sm">
+          <div class="eyebrow">Pinned chats</div>
+          <div id="pinnedThreadList" class="stack stack--sm"></div>
+        </section>
+        <section class="stack stack--sm">
+          <div class="eyebrow">History</div>
+          <div id="historyThreadList" class="stack stack--sm"></div>
+        </section>
+      </section>
+
+      <section class="stack stack--sm">
+        <div class="panel-header" style="margin-bottom:0;">
+          <div>
+            <div class="eyebrow">Recent exports</div>
+            <h3>Recent exports</h3>
+          </div>
+        </div>
+        <div id="exportList" class="stack stack--sm"></div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="panel panel-center chat-shell">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Center surface</div>
+        <h2>Conversation as the design surface</h2>
+        <p>Single model, parallel comparison, and discussion mode are first-class—not hidden settings.</p>
+      </div>
+      <div class="button-row">
+        <button class="button" id="clearChatBtn" type="button">Clear draft chat</button>
+        <button class="button button--ghost" id="seedPromptBtn" type="button">Insert architecture prompt</button>
+      </div>
+    </div>
+
+    <section id="chatStream" class="chat-stream" aria-live="polite"></section>
+
+    <section class="stack chat-composer" style="margin-top: var(--space-lg);">
+      <div class="field-grid">
+        <label class="inline-field">
+          <span class="soft">Draft project title</span>
+          <input class="input" id="projectTitle" value="pm.maneit.net architecture overhaul" />
+        </label>
+        <label class="inline-field">
+          <span class="soft">Quick capture</span>
+          <input class="input" id="quickCapture" placeholder="Capture an idea, instruction, or revision..." />
+        </label>
+      </div>
+      <label class="inline-field">
+        <span class="soft">Prompt</span>
+        <textarea class="textarea" id="promptInput" placeholder="Capture -> discuss -> structure -> export -> produce -> revise"></textarea>
+      </label>
+      <div class="button-row">
+        <button class="button button--primary" id="sendPromptBtn" type="button">Run current mode</button>
+        <button class="button" id="exportProjectBtn" type="button">Export record</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel panel-right">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Right rail</div>
+        <h2>Mode, models, and session</h2>
+      </div>
+      <span class="status-chip status-chip--warn" id="modeLabel">Discussion mode</span>
+    </div>
+
+    <section class="stack">
+      <article class="card">
+        <div class="eyebrow">Model mode</div>
+        <div class="stack stack--sm" id="modeOptions">
+          <label class="list-item list-item--active">
+            <input type="radio" name="mode" value="single" />
+            <div>
+              <strong>Single model</strong>
+              <p class="muted">One selected model responds directly.</p>
+            </div>
+          </label>
+          <label class="list-item">
+            <input type="radio" name="mode" value="parallel" />
+            <div>
+              <strong>Parallel replies</strong>
+              <p class="muted">Each selected model answers the same prompt.</p>
+            </div>
+          </label>
+          <label class="list-item">
+            <input type="radio" name="mode" value="discussion" checked />
+            <div>
+              <strong>Model discussion</strong>
+              <p class="muted">A lead lane answers while support models critique or extend.</p>
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Manual participants</div>
+        <p class="muted">Select the models you want in the discussion. PM keeps the direct chat lane responsive and rotates the rest as needed.</p>
+        <div id="modelOptions" class="tag-row" style="margin-top: 0.7rem;"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Selected panel</div>
+        <div id="selectedPanelList" class="stack stack--sm" style="margin-top:0.8rem;"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Catalog</div>
+        <p class="muted">Running services, runnable models, and GGUF files discovered on disk.</p>
+        <div id="modelCatalogList" class="stack stack--sm catalog-list" style="margin-top:0.8rem;"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Live lanes</div>
+        <div class="button-row button-row--compact" style="margin-top:0.8rem;">
+          <button class="button" id="syncPoolBtn" type="button">Sync pool</button>
+          <button class="button button--ghost" id="releaseLanesBtn" type="button">Release lanes</button>
+        </div>
+        <div id="activeLaneList" class="stack stack--sm" style="margin-top:0.8rem;"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Pool status</div>
+        <div class="field-grid" style="margin-top:0.8rem;">
+          <div class="key-value"><strong>control mode</strong><span id="poolControlMode">observe</span></div>
+          <div class="key-value"><strong>loaded</strong><span id="poolLoadedCount">0</span></div>
+          <div class="key-value"><strong>starting</strong><span id="poolStartingCount">0</span></div>
+          <div class="key-value"><strong>failed</strong><span id="poolFailedCount">0</span></div>
+          <div class="key-value"><strong>catalog</strong><span id="poolCatalogCount">0</span></div>
+          <div class="key-value"><strong>on disk</strong><span id="poolCatalogDiskCount">0</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Export controls</div>
+        <div class="stack stack--sm" style="margin-top:0.7rem;">
+          <label class="inline-field">
+            <span class="soft">Production type</span>
+            <select class="select" id="projectType">
+              <option>Portal</option>
+              <option>App</option>
+              <option>Lore</option>
+              <option>System</option>
+            </select>
+          </label>
+          <label class="inline-field">
+            <span class="soft">Target portal</span>
+            <select class="select" id="projectPortal">
+              <option>PortalCreator</option>
+              <option>AppCreator</option>
+              <option>LoreCore</option>
+              <option>State</option>
+            </select>
+          </label>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Session state</div>
+        <div class="stack stack--sm" style="margin-top:0.7rem;">
+          <div class="key-value"><strong>chat id</strong><span id="sessionChatId">chat-home-91</span></div>
+          <div class="key-value"><strong>linked task</strong><span id="sessionTask">Export architecture draft</span></div>
+          <div class="key-value"><strong>pinned context</strong><span>Home owns thinking, Projects own production records.</span></div>
+          <div class="progress"><span id="sessionProgress" style="width: 44%;"></span></div>
+        </div>
+      </article>
+    </section>
+  </aside>
+
+  <section class="panel panel-calendar">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Bottom-left + center</div>
+        <h2>Calendar</h2>
+        <p>Chat stays tied to execution timing without becoming a calendar app.</p>
+      </div>
+      <span class="chip">March 2026</span>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </section>
+
+  <section class="panel panel-tasks">
+    <div class="panel-header">
+      <div>
+        <div class="eyebrow">Bottom-right</div>
+        <h2>Tasks / next actions</h2>
+      </div>
+      <button class="button" id="addTaskBtn" type="button">Capture to task</button>
+    </div>
+    <div id="taskList" class="stack stack--sm"></div>
+  </section>
+</section>
+
+
+        <p class="footer-note">Built as a backend-driven local-first operating system bundle. Copy to Linux, run the setup scripts, and serve the whole stack from one process.</p>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+          <script src="/home/page.js"></script>
+    </body>
+    </html>
